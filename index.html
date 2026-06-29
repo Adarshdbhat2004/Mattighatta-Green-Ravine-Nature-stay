@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mattighatta Green Ravine Nature stay – Booking</title>
+
+<!-- External Resources -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_green.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<style>
+/* CORE STYLES */
+body{margin:0;font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#e8f5e9,#ffffff);color:#333; min-height: 100vh;}
+header{background:#2e7d32;color:#fff;text-align:center;padding:20px;box-shadow: 0 2px 10px rgba(0,0,0,0.1)}
+header h1 { margin: 0; font-size: 24px; }
+.container{max-width:1100px;margin:0 auto;padding:15px;box-sizing: border-box;}
+
+/* SEARCH BAR */
+.availability{background:#ffffff;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.1);display:grid;grid-template-columns:2fr 1fr auto;align-items:center;margin-bottom:30px;border: 1px solid #ddd; overflow: hidden;}
+.field-group{display: flex; flex-direction: column; padding: 12px 16px; border-right: 1px solid #eee; position: relative;}
+.field-group label { font-size: 12px; color: #2e7d32; font-weight: bold; margin-bottom: 4px; }
+.field-group input, .field-group select { border: none; outline: none; width: 100%; background: transparent; font-size: 16px; color: #333; padding: 4px 0; cursor: pointer; -webkit-appearance: none; }
+
+/* ROOM GRID */
+.room-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.card{background:#fff;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.1);padding:16px;width:100%;max-width:340px;text-align: center;box-sizing: border-box;}
+.card img{width:100%;height:200px;border-radius:10px;object-fit:cover;margin-bottom: 5px;}
+.food-tag { color: #e65100; font-weight: bold; font-size: 13px; margin-bottom: 10px; display: block;}
+
+/* BUTTONS */
+button{background:#2e7d32;color:#fff;border:none;border-radius:8px;padding:14px 16px;cursor:pointer;width:100%;margin-top:10px;font-weight: 600;font-size: 16px;transition: background 0.2s;}
+button:active{background:#1b5e20;}
+#checkBtn { height: 100%; margin: 0; border-radius: 0; min-width: 140px; font-size: 16px; padding: 18px; }
+.sold { background: #ccc !important; cursor: not-allowed; }
+
+/* BOOKING PAGE */
+.hidden{display:none !important;}
+.booking-card{background:#fff;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,.15);padding:20px;width:100%;max-width:480px;margin: 10px auto;box-sizing: border-box;}
+.room-info{display:flex;gap:15px;align-items:center;background: #f1f8e9;padding: 12px;border-radius: 12px; margin-bottom: 15px;}
+.room-info img{width:90px;height:75px;border-radius:8px;object-fit:cover}
+.room-info div{flex: 1;}
+.room-info h3{margin: 0 0 4px 0; font-size: 18px;}
+input{width:100%;padding:14px;margin-top:12px;border-radius:8px;border:1px solid #ddd;box-sizing: border-box;font-size: 15px;}
+.price-box{background:#e8f5e9;border: 1px dashed #2e7d32;border-radius:10px;padding:15px;margin-top:15px;text-align:center}
+
+/* MOBILE RESPONSIVE MEDIA QUERIES */
+@media (max-width: 768px) { 
+    header{padding: 15px;}
+    header h1 { font-size: 20px; }
+    .availability { grid-template-columns: 1fr; margin-bottom: 20px; } 
+    .field-group { border-right: none; border-bottom: 1px solid #eee; padding: 12px 20px; } 
+    #checkBtn { border-radius: 0 0 15px 15px; width: 100%; padding: 15px; }
+    .card img{height: 180px;}
+    .booking-card { border-radius: 12px; padding: 15px; }
+    .room-info { flex-direction: row; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<header><h1>Mattighatta Green Ravine Nature stay</h1></header>
+
+<div id="rooms" class="container">
+    <div class="availability">
+        <div class="field-group">
+            <label>Dates</label>
+            <input id="dateRange" type="text" placeholder="Select Range" readonly>
+        </div>
+        <div class="field-group">
+            <label>Total Guests</label>
+            <select id="searchGuests">
+                <option value="1">1 Person</option>
+                <option value="2">2 Persons</option>
+                <option value="3">3 Persons</option>
+                <option value="4">4 Persons</option>
+                <option value="5">5 Persons</option>
+                <option value="6">6 Persons</option>
+                <option value="7">7 Persons</option>
+                <option value="8">8 Persons</option>
+            </select>
+        </div>
+        <button id="checkBtn" onclick="checkAvailability()">Search Rooms</button>
+    </div>
+
+    <div class="room-grid">
+        <!-- Family Room -->
+        <div class="card">
+            <img src="Family Room.jpeg">
+            <span class="food-tag">✔ Breakfast, Lunch & Dinner Included</span>
+            <h3>Family Room</h3>
+            <p id="fLabel">Max: 4 Guests</p>
+            <h4 id="familyPriceTag">₹----</h4>
+            <button id="familyBtn" disabled class="sold">Enter Dates</button>
+        </div>
+        <!-- Dormitory Room -->
+        <div class="card">
+            <img src="Dormitory.jpeg">
+            <span class="food-tag">✔ Bed and Breakfast Only</span>
+            <h3>Dormitory Room</h3>
+            <p id="dLabel">Min: 6 | Max: 8 Guests</p>
+            <h4 id="dormPriceTag">₹----</h4>
+            <button id="dormBtn" disabled class="sold">Enter Dates</button>
+        </div>
+    </div>
+</div>
+
+<div id="booking" class="container hidden">
+    <div class="booking-card">
+        <button style="width:auto;background:#666;margin-bottom:12px;padding:8px 14px;font-size:14px;" onclick="showPage('rooms')">← Back</button>
+        <div class="room-info">
+            <img id="bookingRoomImg">
+            <div>
+                <h3 id="roomName"></h3>
+                <p id="roomDetails" style="margin:2px 0; font-size: 13px; color:#555;"></p>
+                <p id="roomMeals" style="margin:0; font-size: 12px; color:#e65100; font-weight:bold;"></p>
+            </div>
+        </div>
+        <input id="name" placeholder="Your Name">
+        <input id="phone" type="tel" maxlength="10" placeholder="Mobile Number">
+        <input id="email" type="email" placeholder="Email ID (Optional)">
+        
+        <div class="price-box">
+            <p id="calcBreakdown" style="font-size: 13px; margin: 0; color: #555;"></p>
+            <h3 id="total" style="margin:10px 0 0 0; color:#1b5e20; font-size: 20px;">Total: ₹0</h3>
+        </div>
+        <button onclick="redirectToWhatsApp()" style="font-size: 18px; margin-top: 15px; background: #25D366; padding: 15px;">Book via WhatsApp</button>
+    </div>
+</div>
+
+<script>
+let state = { totalAmountString: '', room: '', guests: 1, nights: 0, start: '', end: '', mealPlan: '' };
+
+const picker = flatpickr("#dateRange", {
+    mode: "range", minDate: "today", dateFormat: "Y-m-d",
+    onChange: (dates) => {
+        if(dates.length === 2){
+            state.start = picker.formatDate(dates[0], "Y-m-d");
+            state.end = picker.formatDate(dates[1], "Y-m-d");
+        }
+    }
+});
+
+function checkAvailability(){
+    if(!state.start || !state.end) return alert("Select dates first!");
+    state.guests = parseInt(document.getElementById('searchGuests').value);
+    
+    let d1 = new Date(state.start);
+    let d2 = new Date(state.end);
+    state.nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+    if(state.nights <= 0) state.nights = 1;
+
+    // --- FAMILY ROOM LOGIC ---
+    let familyAvail = false;
+    let familyPriceString = "N/A";
+    
+    if (state.guests === 1 || state.guests === 2) {
+        familyAvail = true;
+        familyPriceString = `₹${(5000 * state.nights).toLocaleString('en-IN')} + GST`;
+    } else if (state.guests === 3 || state.guests === 4) {
+        familyAvail = true;
+        familyPriceString = `₹${(10000 * state.nights).toLocaleString('en-IN')} + GST`;
+    }
+
+    // --- DORMITORY ROOM LOGIC ---
+    let dormAvail = (state.guests >= 1 && state.guests <= 8);
+    let dormBasePrice = 0;
+    
+    if (state.guests <= 6) {
+        dormBasePrice = 9000;
+    } else if (state.guests === 7) {
+        dormBasePrice = 10500;
+    } else if (state.guests === 8) {
+        dormBasePrice = 12000;
+    }
+    let dormPriceString = `₹${(dormBasePrice * state.nights).toLocaleString('en-IN')} + GST`;
+
+    // Render components with correct matching source images
+    renderRoom("familyBtn", "familyPriceTag", "fLabel", familyAvail, familyPriceString, "Family Room", "Family Room.jpeg", "Breakfast, Lunch & Dinner Included");
+    renderRoom("dormBtn", "dormPriceTag", "dLabel", dormAvail, dormPriceString, "Dormitory Room", "Dormitory.jpeg", "Bed and Breakfast Only");
+}
+
+function renderRoom(btnId, tagId, labelId, avail, priceStr, name, img, meals){
+    const btn = document.getElementById(btnId);
+    const tag = document.getElementById(tagId);
+    const label = document.getElementById(labelId);
+    
+    if(!avail){
+        btn.innerText = "Capacity Exceeded"; btn.disabled = true; tag.innerText = "N/A";
+        btn.classList.add("sold");
+        label.innerText = "Max 4 guests in Family Room.";
+    } else {
+        btn.innerText = "Book Now"; btn.disabled = false; btn.classList.remove("sold");
+        tag.innerText = priceStr;
+        
+        if(name === "Dormitory Room" && state.guests < 6) {
+            label.innerText = `Showing flat 6-person rate for your ${state.nights} night(s)`;
+        } else {
+            label.innerText = `Total for ${state.guests} guest(s), ${state.nights} night(s)`;
+        }
+        
+        btn.onclick = () => {
+            state.totalAmountString = priceStr; state.room = name; state.mealPlan = meals;
+            openBooking(img);
+        };
+    }
+}
+
+function openBooking(img){
+    document.getElementById('roomName').innerText = state.room;
+    document.getElementById('bookingRoomImg').src = img;
+    document.getElementById('roomDetails').innerText = `${state.guests} Guest(s) • ${state.nights} Night(s)`;
+    document.getElementById('roomMeals').innerText = state.mealPlan;
+    document.getElementById('calcBreakdown').innerText = `Stay Dates: ${state.start} to ${state.end}`;
+    document.getElementById('total').innerText = "Total: " + state.totalAmountString;
+    showPage('booking');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showPage(p){
+    document.getElementById('rooms').classList.toggle('hidden', p !== 'rooms');
+    document.getElementById('booking').classList.toggle('hidden', p !== 'booking');
+}
+
+function redirectToWhatsApp(){
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim() || "N/A";
+    
+    if(!name || phone.length < 10) return alert("Please fill your name and a valid 10-digit mobile number.");
+
+    const baseMessage = `*New Booking Request - Mattighatta Green Ravine Nature stay*\n\n` +
+                        `👤 *Name:* ${name}\n` +
+                        `📞 *Mobile:* ${phone}\n` +
+                        `✉️ *Email:* ${email}\n\n` +
+                        `🏨 *Room Category:* ${state.room}\n` +
+                        `👥 *Total Guests:* ${state.guests}\n` +
+                        `📅 *Check-In:* ${state.start}\n` +
+                        `📅 *Check-Out:* ${state.end}\n` +
+                        `🌙 *Total Nights:* ${state.nights}\n` +
+                        `🍏 *Meal Plan:* ${state.mealPlan}\n\n` +
+                        `💰 *Estimated Total:* ${state.totalAmountString}\n\n` +
+                        `Please confirm availability and block my booking!`;
+
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=918762958060&text=${encodeURIComponent(baseMessage)}`;
+    window.open(whatsappUrl, '_blank');
+}
+</script>
+</body>
+</html>
